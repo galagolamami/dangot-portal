@@ -6,8 +6,8 @@
 <title>פורטל עובד – דנגוט</title>
 <meta name="theme-color" content="#e3f0fd">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="פורטל דנגוט">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,11 +151,13 @@
   .dirban picture{display:block;width:100%;height:100%}.dirban h2{position:absolute;inset:auto 0 0 0;margin:0;padding:28px 16px 10px;color:#fff;font-weight:800;font-size:20px;background:linear-gradient(transparent,rgba(0,30,60,.65))}
   .dfil{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:12px}.dsel{flex:1;min-width:150px}.dsel span{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}.dsel select{width:100%;min-height:42px}
   .dview{display:flex;background:#eef3fa;border-radius:10px;padding:3px}.dview button{border:0;background:none;padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;color:var(--mute)}.dview button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-  .dlist{max-width:640px;margin:0 auto}.dboard{grid-auto-columns:minmax(230px,1fr)}
+  .dlist{max-width:640px;margin:0 auto}.dstack{display:flex;flex-direction:column;gap:14px;min-width:0}.dboard{grid-auto-columns:minmax(230px,1fr)}
   .kcol.dcol{background:var(--card,#fff);border:1px solid #e6ebf2;border-top:4px solid var(--dc)}.dcol h4{justify-content:flex-start;gap:8px}.dcol h4 i{width:9px;height:9px;border-radius:50%;background:var(--dc)}.dcol h4 span{margin-inline-start:auto;background:#f1f4f8}
   .dcol .pcard{background:#f8fafc;box-shadow:none;border:1px solid #edf1f6}.dcol .pcard.lead{background:#fff;border-color:var(--dc);box-shadow:0 1px 4px rgba(0,0,0,.08)}.pcard.lead .pt b::after{content:'מנהל/ת';font-size:10px;font-weight:600;color:var(--dc);border:1px solid var(--dc);border-radius:999px;padding:0 6px;margin-inline-start:6px;vertical-align:middle}
   .pcard{background:#fff;border-radius:12px;padding:10px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.pcard .pt{display:flex;gap:8px;align-items:center;cursor:pointer}.pcard .pt b{font-size:14px}
   .pcard .pact{display:flex;gap:6px;margin-top:8px;justify-content:flex-start}.pcard .pact a{width:32px;height:32px;font-size:15px}
+  .dirban.dbwide{height:auto;width:100%;aspect-ratio:4/1;max-height:240px}.dbwide img{object-position:center}.dirban.dbwide h2{inset:0 0 0 auto;width:38%;display:flex;align-items:center;justify-content:center;background:none;padding:0 12px;font-size:clamp(22px,3vw,40px);text-shadow:0 2px 8px rgba(0,0,0,.25)}@media (max-width:600px){.dirban.dbwide{height:auto;aspect-ratio:16/9;max-height:none}.dirban.dbwide h2{width:40%;font-size:24px}}
+  .xwide .kcol.dcol{background:#eef1f6;border:0;border-radius:18px;padding:14px}.xwide .dcol h4{font-size:17px;color:#1f2a4d;margin:2px 4px 14px;gap:8px}.xwide .dcol h4 i{background:#3b4a7a}.xwide .dcol h4 span{background:none;margin:0;padding:0;color:#1f2a4d;font-weight:700}.xwide .dcol .pcard{background:#fff;border:0;border-radius:12px;box-shadow:0 2px 6px rgba(25,35,70,.07);padding:14px;margin-bottom:12px}.xwide .dcol .pcard .pt b{font-size:15px;color:#1f2a4d}.xwide .dcol .pcard .pact{visibility:hidden;height:0;margin:0;overflow:hidden}.xwide .dcol .pcard:hover .pact,.xwide .dcol .pcard:focus-within .pact{visibility:visible;height:auto;margin-top:10px}.xwide .dcol .pcard.lead{border-top:6px solid var(--dc);box-shadow:0 4px 12px rgba(25,35,70,.1);padding:16px 14px}.xwide .dcol .pcard.lead .pt b{font-size:18px}.xwide .pcard.lead .pt b::after{content:none}.xwide .dcol .pcard.lead .pact{visibility:visible;height:auto;margin-top:12px;padding-top:12px;border-top:1px solid #e8ecf3}.ltag{display:block;width:max-content;background:#eef1f6;color:#55607a;font-size:11px;font-weight:600;border-radius:999px;padding:1px 10px;margin-bottom:4px}.xwide .dsel span{display:none}.xwide .dsel select{border-radius:10px}.xwide .dview{background:#fff;border:1px solid #dfe4ec}.xwide .dview button.on{background:#1f3a6e;color:#fff;box-shadow:none}
   @media (max-width:600px){.dirban{height:90px}.dirban h2{font-size:17px}.dsel{min-width:100%}}
   .lvtop{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-bottom:14px}.lvtop select{width:auto;min-height:48px;font-weight:700}
   .lvk{background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:center}.lvk span{font-size:12px;color:var(--mute)}.lvk b{font-size:18px}
@@ -536,7 +538,7 @@ window.newsFile = (id, btn) => { btn.disabled = true;
   .catch(e => { btn.disabled = false; msg(esc(e.message)); }); };
 
 /* ================= משוב, רעיונות ודיווח תקלות ================= */
-const APP_VER = 'v19.6';
+const APP_VER = 'v19.8';
 /* תג גרסה: ירוק = האתר והשרת באותה גרסה. כתום = השרת (Apps Script) ישן – צריך New version */
 function paintVer(){ const b = $('#verB'); if (!b || !APP) return; const sv = APP.serverVer || 'ישן', ok = sv === APP_VER;
   b.textContent = (ok ? '' : '⚠ ') + APP_VER; b.className = 'verb ' + (ok ? 'ok' : 'warn'); }
@@ -904,20 +906,20 @@ window.openDirQ = name => { DIRQ = name; DIRR = ''; DIRD = ''; DIRB = ''; openDi
 /* תמונת דנבוט לכל חטיבה / מחלקה – בלי תמונה מוצג ספר הטלפונים */
 const DIV_IMG = {'שירות לקוחות':'img/banners/danbot-div-service.jpg', 'כספים':'img/banners/danbot-div-finance.jpg', 'הנהלה':'img/banners/dept-management.jpg', 'ניהול מוצר':'img/banners/dept-product.jpg', 'רכש':'img/banners/dept-purchasing.jpg', 'מכירות':'img/banners/dept-sales.jpg'};
 /* גרסת נייד לבאנר (אם יש): 'img/banners/x.jpg' → 'img/banners/x-m.jpg' */
-const BANNER_M = {};
-const DCOL = ['#2b8fd6','#7a5bd6','#0f9d7a','#e08a1e','#d64f8a','#5a9a2e','#c0453b','#3a6fb0'];
+const BANNER_M = {'img/banners/contacts.jpg':'img/banners/contacts-m.jpg'};
+const DCOL = ['#5f7196','#3d4a7a','#2e3a63','#6b7da3','#4a5a88','#7d8bab','#36436e','#56658c'];
 const ROLE_IMG = {'טכנאי מעבדה':'img/banners/danbot-div-lab.jpg', 'מנהל מעבדה':'img/banners/danbot-div-lab.jpg', 'איש מכירות':'img/banners/dept-sales.jpg'};
 function drawDir(){
   const bi = (DIRB && DIV_IMG[DIRB]) || (DIRR && ROLE_IMG[DIRR]) || (DIRD && DIV_IMG[DIRD]) || IMG_PB, bn = $('#dirBan'), lbl = DIRB || DIRR || DIRD || 'אנשי קשר';
   if (bn && (bn.dataset.img !== bi || bn.dataset.l !== lbl)) { bn.dataset.img = bi; bn.dataset.l = lbl;
     const mb = BANNER_M[bi];
-    bn.innerHTML = '<div class="dirban"><picture>'+(mb ? '<source media="(max-width:600px)" srcset="'+mb+'">' : '')+'<img alt="" src="'+bi+'"></picture><h2>'+esc(lbl)+'</h2></div>'; }
+    bn.innerHTML = '<div class="dirban'+(mb ? ' dbwide' : '')+'"><picture>'+(mb ? '<source media="(max-width:600px)" srcset="'+mb+'">' : '')+'<img alt="" src="'+bi+'"></picture><h2>'+esc(lbl)+'</h2></div>'; }
   const he = (a, b) => a.localeCompare(b, 'he'), uniq = k => [...new Set(DIR.map(p => p[k]).filter(Boolean))].sort(he);
   const ok = (p, skip) => (skip === 'b' || !DIRB || p.div === DIRB) && (skip === 'd' || !DIRD || p.dept === DIRD) && (skip === 'r' || !DIRR || p.role === DIRR);
   const cnt = (k, sk, v) => DIR.filter(p => p[k] === v && ok(p, sk)).length;
   const bus = (APP.divisions && APP.divisions.length ? APP.divisions : uniq('div')), depts = uniq('dept');
   const roles = uniq('role').filter(r => r === DIRR || cnt('role', 'r', r) > 0);
-  const sel = (lab, all, cur, fn, items, k, sk) => '<label class="dsel"><span>'+lab+'</span><select onchange="'+fn+'(this.value)"><option value="">'+all+'</option>'+
+  const sel = (lab, all, cur, fn, items, k, sk) => '<label class="dsel"><span>'+lab+'</span><select onchange="'+fn+'(this.value)"><option value="">'+(DIRW ? lab+': ' : '')+all+'</option>'+
     items.map(v => { const n = cnt(k, sk, v); return '<option value="'+esc(v)+'"'+(v === cur ? ' selected' : '')+(n ? '' : ' disabled')+'>'+esc(v)+' ('+n+')</option>'; }).join('')+'</select></label>';
   const wide = vw() >= 760, board = wide && DIRV === 'board'; DIRW = wide;
   $('#main').className = board ? 'xwide' : 'wide';
@@ -937,12 +939,19 @@ function drawDir(){
     const inD = (k, d) => DIR.some(x => x.key === k && x.dept === d);
     const rank = (p, d) => d === MG ? (/^מנכ"ל/.test(p.role) ? 0 : /^יו"ר/.test(p.role) ? 1 : /^סמנכ"ל/.test(p.role) ? 2 : 3)
       : (exec(p) ? 0 : (/^מנהל/.test(p.role || '') && !inD(p.manager, d)) ? 1 : /^מנהל/.test(p.role || '') ? 2 : 3);
-    Object.keys(g).forEach(d => g[d].sort((a, b) => rank(a, d) - rank(b, d) || he(a.key, b.key)));
+    /* בין כמה מנהלים – קודם מי שיש לו הכי הרבה כפופים במחלקה */
+    const subs = (p, d) => DIR.filter(x => x.manager === p.key && x.dept === d).length;
+    Object.keys(g).forEach(d => g[d].sort((a, b) => rank(a, d) - rank(b, d) || subs(b, d) - subs(a, d) || he(a.key, b.key)));
     const cols = Object.keys(g).sort((a, b) => (b === MG) - (a === MG) || g[b].length - g[a].length || he(a, b));
-    $('#dirList').innerHTML = '<div class="meta" style="margin:0 2px 8px">'+list.length+' אנשי קשר</div>'+(cols.length ? '<div class="kboard dboard">'+cols.map((c, i) =>
-      '<section class="kcol dcol" style="--dc:'+DCOL[i % DCOL.length]+'"><h4><i></i>'+esc(c)+'<span>'+g[c].length+'</span></h4>'+g[c].map((p, j) =>
-        '<div class="pcard'+(j === 0 && rank(p, c) <= 1 ? ' lead' : '')+'" data-k="'+esc(p.key)+'"><div class="pt" onclick="pView(this.parentNode.dataset.k)">'+avHtml(p.key, p.photo, 38)+'<div><b>'+nm(p)+'</b><div class="meta">'+esc([p.role, p.div].filter(Boolean).join(' · ') || '—')+'</div></div></div>'+
-        '<div class="pact">'+acts(p)+'</div></div>').join('')+'</section>').join('')+'</div>' : '<div class="empty">לא נמצאו אנשי קשר</div>');
+    const sec = (c, i) =>
+      '<section class="kcol dcol" style="--dc:'+DCOL[i % DCOL.length]+'"><h4><i></i>'+esc(c)+' <span>('+g[c].length+')</span></h4>'+g[c].map((p, j) => { const ld = j === 0 && rank(p, c) <= 1; return '<div class="pcard'+(ld ? ' lead' : '')+'" data-k="'+esc(p.key)+'"><div class="pt" onclick="pView(this.parentNode.dataset.k)">'+avHtml(p.key, p.photo, ld ? 58 : 40)+'<div>'+(ld ? '<span class="ltag">מנהל/ת</span>' : '')+'<b>'+nm(p)+'</b><div class="meta">'+esc([p.role, p.div].filter(Boolean).join(' · ') || '—')+'</div></div></div>'+
+        '<div class="pact">'+acts(p)+'</div></div>'; }).join('')+'</section>';
+    /* מחלקות קטנות (עד 3) נערמות זו מתחת לזו באותו טור – עד 6 כרטיסים בטור */
+    const slots = [];
+    cols.forEach((c, i) => { const n = g[c].length, last = slots[slots.length - 1];
+      if (n <= 3 && last && last.small && last.n + n <= 6) { last.h += sec(c, i); last.n += n; }
+      else slots.push({ h: sec(c, i), n, small: n <= 3 }); });
+    $('#dirList').innerHTML = '<div class="meta" style="margin:0 2px 8px">'+list.length+' אנשי קשר</div>'+(cols.length ? '<div class="kboard dboard">'+slots.map(x => '<div class="dstack">'+x.h+'</div>').join('')+'</div>' : '<div class="empty">לא נמצאו אנשי קשר</div>');
     return;
   }
   $('#dirList').innerHTML = '<div class="meta" style="margin:0 2px 8px">'+list.length+' אנשי קשר</div><div class="dlist">' + list.map(p => {
@@ -978,7 +987,7 @@ function drawDocs(){
 
 /* ================= הוצאות ================= */
 const pick1 = a => a[Math.floor(Math.random() * a.length)];
-const IMG_VAC = pick1(['img/banners/danbot-vacation.jpg','img/banners/danbot-vacation2.jpg']), IMG_PB = pick1(['img/banners/danbot-phonebook.jpg','img/banners/danbot-phonebook2.jpg']);
+const IMG_VAC = pick1(['img/banners/danbot-vacation.jpg','img/banners/danbot-vacation2.jpg']), IMG_PB = 'img/banners/contacts.jpg';
 const dbBan = (img, pos) => '<div class="card" style="padding:0;overflow:hidden"><img src="'+img+'" alt="דנבוט" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:center '+(pos||'35%')+'"></div>';
 function expTabs(){
   const t = [['new','דיווח חדש'],['mine','הדיווחים שלי']];
