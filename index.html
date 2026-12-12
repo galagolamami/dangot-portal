@@ -550,11 +550,13 @@ window.newsFile = (id, btn) => { btn.disabled = true;
   .catch(e => { btn.disabled = false; msg(esc(e.message)); }); };
 
 /* ================= משוב, רעיונות ודיווח תקלות ================= */
-const APP_VER = 'v19.15';
+const APP_VER = 'v19.18';
+/* גרסת השרת המינימלית – שינוי באתר בלבד לא מחייב עדכון Apps Script */
+const SRV_NEED = 'v19.15', verN = v => (String(v).match(/\d+/g) || []).map(Number).reduce((a, x) => a * 1000 + x, 0);
 /* תג גרסה: ירוק = האתר והשרת באותה גרסה. כתום = השרת (Apps Script) ישן – צריך New version */
-function paintVer(){ const b = $('#verB'); if (!b || !APP) return; const sv = APP.serverVer || 'ישן', ok = sv === APP_VER;
+function paintVer(){ const b = $('#verB'); if (!b || !APP) return; const sv = APP.serverVer || 'ישן', ok = verN(sv) >= verN(SRV_NEED);
   b.textContent = (ok ? '' : '⚠ ') + APP_VER; b.className = 'verb ' + (ok ? 'ok' : 'warn'); }
-window.verInfo = () => { const sv = (APP && APP.serverVer) || 'לפני v18.2', ok = sv === APP_VER;
+window.verInfo = () => { const sv = (APP && APP.serverVer) || 'לפני v18.2', ok = verN(sv) >= verN(SRV_NEED);
   msg('<b>גרסאות</b><br>אתר (Netlify): <b>'+APP_VER+'</b><br>שרת (Apps Script): <b>'+esc(sv)+'</b><br>'+(ok ? '✅ הכל מעודכן' : '⚠️ השרת לא מעודכן – יש להדביק את Code.gs ב-Apps Script ולבחור Manage deployments → ✏️ → New version'), ok ? 'ok' : ''); };
 const ERRS = [];
 let ERR_ASKED = false;
@@ -916,7 +918,9 @@ window.openDir = () => { VIEW = 'dir'; TAB = ''; $('#main').className = 'wide'; 
 window.dirSearch = q => { DIRQ = q; drawDir(); };
 window.openDirQ = name => { DIRQ = name; DIRR = ''; DIRD = ''; DIRB = ''; openDir(); };
 /* תמונת דנבוט לכל חטיבה / מחלקה – בלי תמונה מוצג ספר הטלפונים */
-const DIV_IMG = {'שירות לקוחות':'img/banners/danbot-div-service.jpg', 'כספים':'img/banners/danbot-div-finance.jpg', 'הנהלה':'img/banners/dept-management.jpg', 'ניהול מוצר':'img/banners/dept-product.jpg', 'רכש':'img/banners/dept-purchasing.jpg', 'מכירות':'img/banners/dept-sales.jpg', 'מחסן ולוגיסטיקה':'img/banners/dept-warehouse.jpg', 'מחשוב':'img/banners/dept-computing.jpg', 'מערכות מידע':'img/banners/dept-it.jpg', 'תפעול':'img/banners/dept-operations.jpg'};
+const DIV_IMG = {'שירות לקוחות':'img/banners/danbot-div-service.jpg', 'כספים':'img/banners/danbot-div-finance.jpg', 'הנהלה':'img/banners/dept-management.jpg', 'ניהול מוצר':'img/banners/dept-product.jpg', 'רכש':'img/banners/dept-purchasing.jpg', 'מכירות':'img/banners/dept-sales.jpg', 'מחסן ולוגיסטיקה':'img/banners/dept-warehouse.jpg', 'מחשוב':'img/banners/dept-computing.jpg', 'מערכות מידע':'img/banners/dept-it.jpg', 'תפעול':'img/banners/dept-operations.jpg', 'הנהלת שירות':'img/banners/dept-service-mgmt.jpg', 'טכנאי שטח':'img/banners/dept-field-tech.jpg', 'טכנאי מעבדה':'img/banners/dept-lab.jpg', 'תמיכה טכנית':'img/banners/dept-tech-support.jpg', 'מוקד שירות':'img/banners/dept-call-center.jpg'};
+/* משפחת מחלקות – אריחים צמודים זה לזה */
+const DEPT_FAM = {'הנהלת שירות':'שירות','טכנאי שטח':'שירות','טכנאי מעבדה':'שירות','תמיכה טכנית':'שירות','מוקד שירות':'שירות'};
 /* גרסת נייד לבאנר (אם יש): 'img/banners/x.jpg' → 'img/banners/x-m.jpg' */
 const BANNER_M = {'img/banners/contacts.jpg':'img/banners/contacts-m.jpg'};
 const DCOL = ['#5f7196','#3d4a7a','#2e3a63','#6b7da3','#4a5a88','#7d8bab','#36436e','#56658c'];
@@ -960,19 +964,28 @@ function drawDir(){
     /* בין כמה מנהלים – קודם מי שיש לו הכי הרבה כפופים במחלקה */
     const subs = (p, d) => DIR.filter(x => x.manager === p.key && x.dept === d).length;
     Object.keys(g).forEach(d => g[d].sort((a, b) => rank(a, d) - rank(b, d) || subs(b, d) - subs(a, d) || he(a.key, b.key)));
-    const cols = Object.keys(g).sort((a, b) => (b === MG) - (a === MG) || g[b].length - g[a].length || he(a, b));
+    const fam = d => DEPT_FAM[d] || d, famN = {}; Object.keys(g).forEach(d => famN[fam(d)] = (famN[fam(d)] || 0) + g[d].length);
+    const FO = Object.keys(DEPT_FAM);
+    const cols = Object.keys(g).sort((a, b) => (b === MG) - (a === MG) || famN[fam(b)] - famN[fam(a)] || (fam(a) !== fam(b) ? he(fam(a), fam(b)) : (FO.indexOf(a) - FO.indexOf(b))) || g[b].length - g[a].length || he(a, b));
+    /* מחלקה בלי מנהל פנימי – המנהל הישיר המשותף מבחוץ (למשל מוקד שירות ← בני בכר) */
+    const outM = (ps, d) => { const n = {}; ps.forEach(x => { if (x.manager && !inD(x.manager, d)) n[x.manager] = (n[x.manager] || 0) + 1; });
+      const k = Object.keys(n).sort((a, b) => n[b] - n[a])[0]; return k && n[k] * 2 >= ps.length ? DIR.find(x => x.key === k) : null; };
+    /* הנהלת משפחה (למשל הנהלת שירות) – כוללת גם את מנהלי מחלקות המשפחה */
+    if (!flt) Object.keys(DEPT_FAM).filter(d => /^הנהלת/.test(d) && g[d]).forEach(H => {
+      Object.keys(g).filter(d => d !== H && DEPT_FAM[d] === DEPT_FAM[H]).forEach(d => { const m = rank(g[d][0], d) <= 1 ? g[d][0] : outM(g[d], d); if (m && !g[H].includes(m)) g[H].push(m); });
+      g[H].sort((a, b) => (exec(b) - exec(a)) || (/^מנהל/.test(b.role||'') - /^מנהל/.test(a.role||'')) || he(a.key, b.key)); });
     const row = (p, c, lead) => '<div class="ddr" data-k="'+esc(p.key)+'"><button class="pbtn" onclick="pView(this.parentNode.dataset.k)" aria-label="פרופיל '+esc(p.key)+'">'+avHtml(p.key, p.photo, lead ? 52 : 40)+'</button><div class="pi" onclick="pView(this.parentNode.dataset.k)">'+(lead ? '<span class="ltag">מנהל/ת</span>' : '')+'<b>'+nm(p)+'</b><div class="meta">'+esc([p.role, c === MG ? p.dept : p.div].filter(Boolean).join(' · ') || '—')+'</div></div><div class="pact">'+acts(p)+'</div></div>';
     let html;
     if (flt) { /* חיפוש / סינון תפקיד או חטיבה – כרטיסים ברשת */
       html = list.length ? '<div class="dres">'+list.map(p => row(p, '', false)).join('')+'</div>' : '<div class="empty">לא נמצאו אנשי קשר</div>';
     } else { /* מפת מחלקות – אריח לכל מחלקה */
-      html = '<div class="dtiles">'+cols.map(c => { const ps = g[c], m = rank(ps[0], c) <= 1 ? ps[0] : null, rest = ps.filter(x => x !== m), sh = rest.slice(0, 5);
+      html = '<div class="dtiles">'+cols.map(c => { const ps = g[c], m = rank(ps[0], c) <= 1 ? ps[0] : outM(ps, c), rest = ps.filter(x => x !== m), sh = rest.slice(0, 5);
         return '<button class="dtile'+(c === DIRD ? ' on' : '')+'" data-d="'+esc(c)+'" onclick="dirD(this.dataset.d)"><img alt="" loading="lazy" src="'+(DIV_IMG[c] || IMG_PB)+'"><div class="dtb"><div class="dth"><b>'+esc(c)+'</b><span>'+ps.length+' עובדים</span></div>'+
           (m ? '<div class="dtm">'+avHtml(m.key, m.photo, 40)+'<div><small>מנהל/ת</small><b>'+esc(m.key)+'</b></div></div>' : '')+
           (sh.length ? '<div class="dst">'+sh.map(x => avHtml(x.key, x.photo, 30)).join('')+(rest.length > sh.length ? '<em>+'+(rest.length - sh.length)+'</em>' : '')+'</div>' : '')+'</div></button>'; }).join('')+'</div>';
-      if (DIRD && g[DIRD]) { const ps = g[DIRD], lead = rank(ps[0], DIRD) <= 1;
+      if (DIRD && g[DIRD]) { const om = rank(g[DIRD][0], DIRD) <= 1 ? null : outM(g[DIRD], DIRD), ps = om ? [om, ...g[DIRD]] : g[DIRD], lead = !!om || rank(ps[0], DIRD) <= 1;
         html += '<div class="ddov" onclick="dirD(\'\')"></div><aside class="ddraw" role="dialog" aria-label="'+esc(DIRD)+'"><div class="ddh"><h2>'+esc(DIRD)+'</h2><button class="btn" onclick="dirD(\'\')" aria-label="סגירה">✕</button></div>'+
-          '<img class="dimg" alt="" src="'+(DIV_IMG[DIRD] || IMG_PB)+'"><div class="meta">'+ps.length+' עובדים</div>'+ps.map((p, j) => row(p, DIRD, j === 0 && lead)).join('')+'</aside>'; }
+          '<img class="dimg" alt="" src="'+(DIV_IMG[DIRD] || IMG_PB)+'"><div class="meta">'+g[DIRD].length+' עובדים</div>'+ps.map((p, j) => row(p, DIRD, j === 0 && lead)).join('')+'</aside>'; }
     }
     $('#dirList').innerHTML = '<div class="meta" style="margin:0 2px 8px">'+(flt ? list.length : DIR.length)+' אנשי קשר</div>'+html;
     return;
