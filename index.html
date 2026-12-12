@@ -550,7 +550,7 @@ window.newsFile = (id, btn) => { btn.disabled = true;
   .catch(e => { btn.disabled = false; msg(esc(e.message)); }); };
 
 /* ================= משוב, רעיונות ודיווח תקלות ================= */
-const APP_VER = 'v19.21';
+const APP_VER = 'v19.22';
 /* גרסת השרת המינימלית – שינוי באתר בלבד לא מחייב עדכון Apps Script */
 const SRV_NEED = 'v19.15', verN = v => (String(v).match(/\d+/g) || []).map(Number).reduce((a, x) => a * 1000 + x, 0);
 /* תג גרסה: ירוק = האתר והשרת באותה גרסה. כתום = השרת (Apps Script) ישן – צריך New version */
@@ -919,14 +919,23 @@ window.dirSearch = q => { DIRQ = q; drawDir(); };
 window.openDirQ = name => { DIRQ = name; DIRR = ''; DIRD = ''; DIRB = ''; openDir(); };
 /* תמונת דנבוט לכל חטיבה / מחלקה – בלי תמונה מוצג ספר הטלפונים */
 const DIV_IMG = {'שירות לקוחות':'img/banners/danbot-div-service.jpg', 'כספים':'img/banners/danbot-div-finance.jpg', 'הנהלה':'img/banners/dept-management.jpg', 'ניהול מוצר':'img/banners/dept-product.jpg', 'רכש':'img/banners/dept-purchasing.jpg', 'מכירות':'img/banners/dept-sales.jpg', 'מחסן ולוגיסטיקה':'img/banners/dept-warehouse.jpg', 'מחשוב':'img/banners/dept-computing.jpg', 'מערכות מידע':'img/banners/dept-it.jpg', 'תפעול':'img/banners/dept-operations.jpg', 'הנהלת שירות':'img/banners/dept-service-mgmt.jpg', 'טכנאי שטח':'img/banners/dept-field-tech.jpg', 'טכנאי מעבדה':'img/banners/dept-lab.jpg', 'תמיכה טכנית':'img/banners/dept-tech-support.jpg', 'מוקד שירות':'img/banners/dept-call-center.jpg'};
+/* הנהלת משפחה (למשל הנהלת שירות) – מוסיפים את כל המנהלים ממחלקות המשפחה */
+function famHeads(g){
+  Object.keys(DEPT_FAM).filter(H => /^הנהלת/.test(H)).forEach(H => {
+    const ms = Object.keys(g).filter(d => d !== H && DEPT_FAM[d] === DEPT_FAM[H]).flatMap(d => g[d].filter(p => /^(סמנכ"ל|מנהל)/.test(p.role || '')));
+    if (!ms.length) return; g[H] = g[H] || []; ms.forEach(m => { if (!g[H].includes(m)) g[H].push(m); });
+    const hr = p => /^(מנכ"ל|יו"ר|סמנכ"ל)/.test(p.role||'') ? 0 : /^מנהל ה?שירות$/.test((p.role||'').trim()) ? 1 : /^מנהל/.test(p.role||'') ? 2 : 3;
+    g[H].sort((a, b) => hr(a) - hr(b) || a.key.localeCompare(b.key, 'he')); });
+}
 /* תצוגת רשימה: קבוצה לכל מחלקה, עם פס תמונה */
-function lgroups(list, card){
+function lgroups(list, card, aug){
   const he = (a, b) => a.localeCompare(b, 'he');
   const g = {}; list.forEach(p => { const d = (p.dept || 'ללא מחלקה').trim(); (g[d] = g[d] || []).push(p); });
   const fam = d => DEPT_FAM[d] || d, fn = {}, FO = Object.keys(DEPT_FAM); Object.keys(g).forEach(d => fn[fam(d)] = (fn[fam(d)] || 0) + g[d].length);
   const ks = Object.keys(g).sort((a, b) => (b === 'הנהלה') - (a === 'הנהלה') || fn[fam(b)] - fn[fam(a)] || (fam(a) !== fam(b) ? he(fam(a), fam(b)) : FO.indexOf(a) - FO.indexOf(b)) || he(a, b));
   const lr = p => /^(מנכ"ל|יו"ר)/.test(p.role||'') ? 0 : /^סמנכ"ל/.test(p.role||'') ? 1 : /^מנהל/.test(p.role||'') ? 2 : 3;
   ks.forEach(d => g[d].sort((a, b) => lr(a) - lr(b) || he(a.key, b.key)));
+  if (aug) { famHeads(g); ks.splice(0, ks.length, ...Object.keys(g).sort((a, b) => (b === 'הנהלה') - (a === 'הנהלה') || fn[fam(b)] - fn[fam(a)] || (fam(a) !== fam(b) ? he(fam(a), fam(b)) : FO.indexOf(a) - FO.indexOf(b)) || he(a, b))); }
   return ks.map(d => '<section class="lgrp"><div class="lgh" role="img" aria-label="'+esc(d)+'" style="--bg:url(\''+(DIV_IMG[d] || IMG_PB)+'\');background-image:var(--bg)"><div><b>'+esc(d)+'</b><span>'+g[d].length+' עובדים</span></div></div><div class="lgrid">'+g[d].map(card).join('')+'</div></section>').join('');
 }
 /* משפחת מחלקות – אריחים צמודים זה לזה */
@@ -985,6 +994,7 @@ function drawDir(){
       Object.keys(g).filter(d => d !== H && DEPT_FAM[d] === DEPT_FAM[H]).forEach(d => { const m = rank(g[d][0], d) <= 1 ? g[d][0] : outM(g[d], d); if (m && !g[H].includes(m)) g[H].push(m); });
       const hr = p => exec(p) ? 0 : /^מנהל ה?שירות$/.test((p.role||'').trim()) ? 1 : /^מנהל/.test(p.role||'') ? 2 : 3;
       g[H].sort((a, b) => hr(a) - hr(b) || he(a.key, b.key)); });
+    if (!flt) famHeads(g);
     const row = (p, c, lead) => '<div class="ddr" data-k="'+esc(p.key)+'"><button class="pbtn" onclick="pView(this.parentNode.dataset.k)" aria-label="פרופיל '+esc(p.key)+'">'+avHtml(p.key, p.photo, lead ? 52 : 40)+'</button><div class="pi" onclick="pView(this.parentNode.dataset.k)">'+(lead ? '<span class="ltag">מנהל/ת</span>' : '')+'<b>'+nm(p)+'</b><div class="meta">'+esc([p.role, c === MG ? p.dept : p.div].filter(Boolean).join(' · ') || '—')+'</div></div><div class="pact">'+acts(p)+'</div></div>';
     let html;
     if (flt) { /* חיפוש / סינון תפקיד או חטיבה – כרטיסים ברשת */
@@ -1005,7 +1015,7 @@ function drawDir(){
   $('#dirList').innerHTML = (mine.length ? '<div class="meta" style="margin:0 2px 6px">אנשי הקשר שלי</div><div class="mine">'+mine.map(p => '<button data-k="'+esc(p.key)+'" onclick="pView(this.dataset.k)">'+avHtml(p.key, p.photo, 54)+'<span>'+esc(p.key.split(' ')[0])+'</span></button>').join('')+'</div>' : '')+'<div class="meta" style="margin:0 2px 8px">'+list.length+' אנשי קשר</div>' + lgroups(list, p => {
     return '<div class="person" data-k="'+esc(p.key)+'"><button class="pbtn" onclick="pView(this.closest(\'.person\').dataset.k)" aria-label="פרופיל '+esc(p.key)+'">'+avHtml(p.key, p.photo, 46)+'</button><div class="pi" onclick="pView(this.closest(\'.person\').dataset.k)" style="cursor:pointer"><b>'+nm(p)+'</b><div class="meta">'+esc([p.role, p.dept, p.div].filter(Boolean).join(' · ') || '—')+'</div>'+
       (p.manager || p.group ? '<div class="meta">'+esc([p.group, p.manager ? 'מנהל: '+p.manager : ''].filter(Boolean).join(' · '))+'</div>' : '')+
-      (p.phone ? '<div class="meta" dir="ltr" style="text-align:right">'+esc(p.phone.replace(/^(\d{3})(\d{3})(\d+)$/, '$1-$2-$3'))+'</div>' : '')+'</div><div class="pact">'+acts(p)+'</div></div>'; }) + (list.length ? '' : '<div class="empty">לא נמצאו אנשי קשר</div>');
+      (p.phone ? '<div class="meta" dir="ltr" style="text-align:right">'+esc(p.phone.replace(/^(\d{3})(\d{3})(\d+)$/, '$1-$2-$3'))+'</div>' : '')+'</div><div class="pact">'+acts(p)+'</div></div>'; }, !q && !DIRD && !DIRR && !DIRB) + (list.length ? '' : '<div class="empty">לא נמצאו אנשי קשר</div>');
 }
 const vw = () => Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0);
 let DIRW = null;
