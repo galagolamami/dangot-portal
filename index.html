@@ -151,7 +151,7 @@
   .dirban picture{display:block;width:100%;height:100%}.dirban h2{position:absolute;inset:auto 0 0 0;margin:0;padding:28px 16px 10px;color:#fff;font-weight:800;font-size:20px;background:linear-gradient(transparent,rgba(0,30,60,.65))}
   .dfil{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:12px}.dsel{flex:1;min-width:150px}.dsel span{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}.dsel select{width:100%;min-height:42px}
   .dview{display:flex;background:#eef3fa;border-radius:10px;padding:3px}.dview button{border:0;background:none;padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;color:var(--mute)}.dview button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-  .dlist{max-width:640px;margin:0 auto}.dstack{display:flex;flex-direction:column;gap:14px;min-width:0}.dboard{grid-auto-columns:minmax(230px,1fr)}
+  .dlist{max-width:640px;margin:0 auto}.lgrp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:start;margin:0 0 22px}.lgh{position:sticky;top:76px;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#dfe6f2 center/cover no-repeat;box-shadow:0 2px 6px rgba(25,35,70,.08)}.lgh:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,38,77,.9) 0%,rgba(23,38,77,.35) 38%,rgba(23,38,77,0) 60%)}.lgh div{position:absolute;inset-inline:14px;bottom:12px;z-index:1;color:#fff}.lgh b{display:block;font-size:18px;line-height:1.2}.lgh span{font-size:13px;opacity:.85}.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}.lgrid .person{margin:0}@media (max-width:760px){.lgrp{grid-template-columns:1fr;gap:8px}.lgh{position:relative;top:auto;aspect-ratio:auto;height:64px;border-radius:0;box-shadow:none;background:none!important}.lgh:before{content:'';position:absolute;inset-block:0;right:0;width:64px;border-radius:14px;background:var(--bg) center/cover;box-shadow:0 1px 4px rgba(25,35,70,.12)}.lgh:after{display:none}.lgh div{inset-inline:76px 0;top:50%;bottom:auto;transform:translateY(-50%);color:var(--ink)}.lgh b{font-size:17px}.lgh span{font-size:12px;color:var(--mute);opacity:1}.lgrid{grid-template-columns:1fr}.lgrid .person{padding:10px;gap:8px}}.dstack{display:flex;flex-direction:column;gap:14px;min-width:0}.dboard{grid-auto-columns:minmax(230px,1fr)}
   .kcol.dcol{background:var(--card,#fff);border:1px solid #e6ebf2;border-top:4px solid var(--dc)}.dcol h4{justify-content:flex-start;gap:8px}.dcol h4 i{width:9px;height:9px;border-radius:50%;background:var(--dc)}.dcol h4 span{margin-inline-start:auto;background:#f1f4f8}
   .dcol .pcard{background:#f8fafc;box-shadow:none;border:1px solid #edf1f6}.dcol .pcard.lead{background:#fff;border-color:var(--dc);box-shadow:0 1px 4px rgba(0,0,0,.08)}.pcard.lead .pt b::after{content:'מנהל/ת';font-size:10px;font-weight:600;color:var(--dc);border:1px solid var(--dc);border-radius:999px;padding:0 6px;margin-inline-start:6px;vertical-align:middle}
   .pcard{background:#fff;border-radius:12px;padding:10px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.pcard .pt{display:flex;gap:8px;align-items:center;cursor:pointer}.pcard .pt b{font-size:14px}
@@ -550,7 +550,7 @@ window.newsFile = (id, btn) => { btn.disabled = true;
   .catch(e => { btn.disabled = false; msg(esc(e.message)); }); };
 
 /* ================= משוב, רעיונות ודיווח תקלות ================= */
-const APP_VER = 'v19.18';
+const APP_VER = 'v19.21';
 /* גרסת השרת המינימלית – שינוי באתר בלבד לא מחייב עדכון Apps Script */
 const SRV_NEED = 'v19.15', verN = v => (String(v).match(/\d+/g) || []).map(Number).reduce((a, x) => a * 1000 + x, 0);
 /* תג גרסה: ירוק = האתר והשרת באותה גרסה. כתום = השרת (Apps Script) ישן – צריך New version */
@@ -919,6 +919,16 @@ window.dirSearch = q => { DIRQ = q; drawDir(); };
 window.openDirQ = name => { DIRQ = name; DIRR = ''; DIRD = ''; DIRB = ''; openDir(); };
 /* תמונת דנבוט לכל חטיבה / מחלקה – בלי תמונה מוצג ספר הטלפונים */
 const DIV_IMG = {'שירות לקוחות':'img/banners/danbot-div-service.jpg', 'כספים':'img/banners/danbot-div-finance.jpg', 'הנהלה':'img/banners/dept-management.jpg', 'ניהול מוצר':'img/banners/dept-product.jpg', 'רכש':'img/banners/dept-purchasing.jpg', 'מכירות':'img/banners/dept-sales.jpg', 'מחסן ולוגיסטיקה':'img/banners/dept-warehouse.jpg', 'מחשוב':'img/banners/dept-computing.jpg', 'מערכות מידע':'img/banners/dept-it.jpg', 'תפעול':'img/banners/dept-operations.jpg', 'הנהלת שירות':'img/banners/dept-service-mgmt.jpg', 'טכנאי שטח':'img/banners/dept-field-tech.jpg', 'טכנאי מעבדה':'img/banners/dept-lab.jpg', 'תמיכה טכנית':'img/banners/dept-tech-support.jpg', 'מוקד שירות':'img/banners/dept-call-center.jpg'};
+/* תצוגת רשימה: קבוצה לכל מחלקה, עם פס תמונה */
+function lgroups(list, card){
+  const he = (a, b) => a.localeCompare(b, 'he');
+  const g = {}; list.forEach(p => { const d = (p.dept || 'ללא מחלקה').trim(); (g[d] = g[d] || []).push(p); });
+  const fam = d => DEPT_FAM[d] || d, fn = {}, FO = Object.keys(DEPT_FAM); Object.keys(g).forEach(d => fn[fam(d)] = (fn[fam(d)] || 0) + g[d].length);
+  const ks = Object.keys(g).sort((a, b) => (b === 'הנהלה') - (a === 'הנהלה') || fn[fam(b)] - fn[fam(a)] || (fam(a) !== fam(b) ? he(fam(a), fam(b)) : FO.indexOf(a) - FO.indexOf(b)) || he(a, b));
+  const lr = p => /^(מנכ"ל|יו"ר)/.test(p.role||'') ? 0 : /^סמנכ"ל/.test(p.role||'') ? 1 : /^מנהל/.test(p.role||'') ? 2 : 3;
+  ks.forEach(d => g[d].sort((a, b) => lr(a) - lr(b) || he(a.key, b.key)));
+  return ks.map(d => '<section class="lgrp"><div class="lgh" role="img" aria-label="'+esc(d)+'" style="--bg:url(\''+(DIV_IMG[d] || IMG_PB)+'\');background-image:var(--bg)"><div><b>'+esc(d)+'</b><span>'+g[d].length+' עובדים</span></div></div><div class="lgrid">'+g[d].map(card).join('')+'</div></section>').join('');
+}
 /* משפחת מחלקות – אריחים צמודים זה לזה */
 const DEPT_FAM = {'הנהלת שירות':'שירות','טכנאי שטח':'שירות','טכנאי מעבדה':'שירות','תמיכה טכנית':'שירות','מוקד שירות':'שירות'};
 /* גרסת נייד לבאנר (אם יש): 'img/banners/x.jpg' → 'img/banners/x-m.jpg' */
@@ -973,7 +983,8 @@ function drawDir(){
     /* הנהלת משפחה (למשל הנהלת שירות) – כוללת גם את מנהלי מחלקות המשפחה */
     if (!flt) Object.keys(DEPT_FAM).filter(d => /^הנהלת/.test(d) && g[d]).forEach(H => {
       Object.keys(g).filter(d => d !== H && DEPT_FAM[d] === DEPT_FAM[H]).forEach(d => { const m = rank(g[d][0], d) <= 1 ? g[d][0] : outM(g[d], d); if (m && !g[H].includes(m)) g[H].push(m); });
-      g[H].sort((a, b) => (exec(b) - exec(a)) || (/^מנהל/.test(b.role||'') - /^מנהל/.test(a.role||'')) || he(a.key, b.key)); });
+      const hr = p => exec(p) ? 0 : /^מנהל ה?שירות$/.test((p.role||'').trim()) ? 1 : /^מנהל/.test(p.role||'') ? 2 : 3;
+      g[H].sort((a, b) => hr(a) - hr(b) || he(a.key, b.key)); });
     const row = (p, c, lead) => '<div class="ddr" data-k="'+esc(p.key)+'"><button class="pbtn" onclick="pView(this.parentNode.dataset.k)" aria-label="פרופיל '+esc(p.key)+'">'+avHtml(p.key, p.photo, lead ? 52 : 40)+'</button><div class="pi" onclick="pView(this.parentNode.dataset.k)">'+(lead ? '<span class="ltag">מנהל/ת</span>' : '')+'<b>'+nm(p)+'</b><div class="meta">'+esc([p.role, c === MG ? p.dept : p.div].filter(Boolean).join(' · ') || '—')+'</div></div><div class="pact">'+acts(p)+'</div></div>';
     let html;
     if (flt) { /* חיפוש / סינון תפקיד או חטיבה – כרטיסים ברשת */
@@ -991,10 +1002,10 @@ function drawDir(){
     return;
   }
   const meP = DIR.find(x => x.key === APP.me.key), mine = (!q && !DIRD && !DIRR && !DIRB && meP) ? [DIR.find(x => x.key === meP.manager), ...DIR.filter(x => x.key !== meP.key && x.manager && x.manager === meP.manager && x.dept === meP.dept), ...DIR.filter(x => x.manager === meP.key)].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, 8) : [];
-  $('#dirList').innerHTML = (mine.length ? '<div class="meta" style="margin:0 2px 6px">אנשי הקשר שלי</div><div class="mine">'+mine.map(p => '<button data-k="'+esc(p.key)+'" onclick="pView(this.dataset.k)">'+avHtml(p.key, p.photo, 54)+'<span>'+esc(p.key.split(' ')[0])+'</span></button>').join('')+'</div>' : '')+'<div class="meta" style="margin:0 2px 8px">'+list.length+' אנשי קשר</div><div class="dlist">' + list.map(p => {
+  $('#dirList').innerHTML = (mine.length ? '<div class="meta" style="margin:0 2px 6px">אנשי הקשר שלי</div><div class="mine">'+mine.map(p => '<button data-k="'+esc(p.key)+'" onclick="pView(this.dataset.k)">'+avHtml(p.key, p.photo, 54)+'<span>'+esc(p.key.split(' ')[0])+'</span></button>').join('')+'</div>' : '')+'<div class="meta" style="margin:0 2px 8px">'+list.length+' אנשי קשר</div>' + lgroups(list, p => {
     return '<div class="person" data-k="'+esc(p.key)+'"><button class="pbtn" onclick="pView(this.closest(\'.person\').dataset.k)" aria-label="פרופיל '+esc(p.key)+'">'+avHtml(p.key, p.photo, 46)+'</button><div class="pi" onclick="pView(this.closest(\'.person\').dataset.k)" style="cursor:pointer"><b>'+nm(p)+'</b><div class="meta">'+esc([p.role, p.dept, p.div].filter(Boolean).join(' · ') || '—')+'</div>'+
       (p.manager || p.group ? '<div class="meta">'+esc([p.group, p.manager ? 'מנהל: '+p.manager : ''].filter(Boolean).join(' · '))+'</div>' : '')+
-      (p.phone ? '<div class="meta" dir="ltr" style="text-align:right">'+esc(p.phone.replace(/^(\d{3})(\d{3})(\d+)$/, '$1-$2-$3'))+'</div>' : '')+'</div><div class="pact">'+acts(p)+'</div></div>'; }).join('') + '</div>' + (list.length ? '' : '<div class="empty">לא נמצאו אנשי קשר</div>');
+      (p.phone ? '<div class="meta" dir="ltr" style="text-align:right">'+esc(p.phone.replace(/^(\d{3})(\d{3})(\d+)$/, '$1-$2-$3'))+'</div>' : '')+'</div><div class="pact">'+acts(p)+'</div></div>'; }) + (list.length ? '' : '<div class="empty">לא נמצאו אנשי קשר</div>');
 }
 const vw = () => Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0);
 let DIRW = null;
